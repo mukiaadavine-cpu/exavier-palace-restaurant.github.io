@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Order Successful</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.4),
+    rgba(0,0,0,0.4)),
+    url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* CARD */
+
+.success-card{
+
+    width:90%;
+    max-width:500px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* SUCCESS ICON */
+
+.icon{
+
+    width:120px;
+    height:120px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#00c853;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    animation:pop 0.7s ease;
+}
+
+.icon i{
+    color:white;
+    font-size:60px;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(0);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* TEXT */
+
+h1{
+    color:white;
+    margin-top:25px;
+    font-size:38px;
+}
+
+p{
+    color:#f1f1f1;
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* TIMER */
+
+.timer{
+    margin-top:20px;
+    font-size:22px;
+    color:#ffeb3b;
+    font-weight:bold;
+}
+
+/* BUTTON */
+
+button{
+
+    margin-top:30px;
+
+    padding:15px 35px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#1976d2;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    background:#0d47a1;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="success-card">
+
+    <!-- ICON -->
+
+    <div class="icon">
+
+        <i class="fa-solid fa-check"></i>
+
+    </div>
+
+    <!-- MESSAGE -->
+
+    <h1>Order Successful</h1>
+
+    <p>
+
+        Thank you for your registration.<br>
+
+        Your order will be processed within
+        <strong>2 Hours</strong>.
+
+    </p>
+
+    <!-- TIMER -->
+
+    <div class="timer">
+
+        ⏳ Processing Request...
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <a href="Remix.html">
+
+        <button>
+
+            Order Again
+
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+</html>

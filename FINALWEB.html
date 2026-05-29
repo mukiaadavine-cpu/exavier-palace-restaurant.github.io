@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exavier Palace Restaurant Login</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#040816;
+    color:white;
+}
+
+/* ================= LOGIN PAGE ================= */
+
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* MAIN LOGIN BOX */
+
+.container{
+    width:900px;
+    height:450px;
+    position:relative;
+    border:2px solid #66ffff;
+    box-shadow:
+    0 0 10px #66ffff,
+    0 0 20px #66ffff,
+    0 0 40px rgba(102,255,255,0.5);
+
+    overflow:hidden;
+    background:#09111f;
+}
+
+/* LEFT */
+
+.left{
+    position:absolute;
+    left:0;
+    top:0;
+    width:55%;
+    height:100%;
+    background:#08101d;
+    z-index:2;
+    padding:70px 45px;
+}
+
+/* SLANT */
+
+.left::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:-160px;
+    width:320px;
+    height:100%;
+    background:#08101d;
+    transform:skewX(-35deg);
+}
+
+/* LOGIN TEXT */
+
+.left h1{
+    color:white;
+    font-size:42px;
+    margin-bottom:50px;
+    position:relative;
+    z-index:5;
+}
+
+/* INPUTS */
+
+.input-box{
+    margin-bottom:35px;
+    position:relative;
+    z-index:5;
+}
+
+.input-box input{
+    width:320px;
+    background:transparent;
+    border:none;
+    border-bottom:2px solid #ffffff;
+    padding:10px 0;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+.input-box input::placeholder{
+    color:#d9d9d9;
+}
+
+/* BUTTON */
+
+button{
+    width:230px;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#59f3ff,#8d3cff);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    position:relative;
+    z-index:5;
+    box-shadow:0 0 12px rgba(123,92,255,0.8);
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+/* MESSAGE */
+
+#message{
+    margin-top:20px;
+    color:#66ffff;
+    font-size:18px;
+    position:relative;
+    z-index:5;
+}
+
+/* REGISTER */
+
+.register{
+    margin-top:25px;
+    color:white;
+    font-size:14px;
+    position:relative;
+    z-index:5;
+}
+
+/* RIGHT */
+
+.right{
+    position:absolute;
+    right:0;
+    top:0;
+    width:55%;
+    height:100%;
+    background:linear-gradient(135deg,#5de1ff,#923dff);
+    clip-path:polygon(28% 0,100% 0,100% 100%,48% 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.right h2{
+    color:white;
+    font-size:52px;
+    margin-left:120px;
+}
+
+/* ================= WEBSITE ================= */
+
+#website{
+    display:none;
+}
+
+/* HEADER */
+
+header{
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:60px;
+    color:#00ffd5;
+    font-family:Algerian;
+    text-shadow:0 0 20px cyan;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    font-family:Lucida Calligraphy;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00d9ff,#7b2cff);
+    color:white;
+}
+
+/* SEARCH */
+
+.search-section{
+    text-align:center;
+    margin-top:40px;
+}
+
+.search-box{
+    width:300px;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    font-size:16px;
+}
+
+.search-btn{
+    padding:15px 25px;
+    border:none;
+    border-radius:30px;
+    background:#00ffd5;
+    cursor:pointer;
+    font-weight:bold;
+    margin-left:10px;
+}
+
+/* MENU */
+
+.menu-title{
+    text-align:center;
+    font-size:45px;
+    margin-top:60px;
+    color:#00ffd5;
+}
+
+.food-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    padding:50px;
+}
+
+/* CARD */
+
+.card{
+    width:320px;
+    background:#111827;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 0 15px rgba(0,255,255,0.3);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px cyan;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+    text-align:center;
+}
+
+.card-content h2{
+    color:#00ffd5;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:22px;
+    color:gold;
+    margin-bottom:15px;
+}
+
+.card-content p{
+    color:#ddd;
+    margin-bottom:20px;
+}
+
+.buy-btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#00d9ff,#7b2cff);
+    color:white;
+    cursor:pointer;
+}
+
+/* ABOUT */
+
+.about{
+    padding:70px 20px;
+    text-align:center;
+    background:#111827;
+}
+
+.about h1{
+    color:#00ffd5;
+    margin-bottom:20px;
+    font-size:45px;
+}
+
+.about p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:black;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .container{
+        width:95%;
+        height:auto;
+    }
+
+    .right{
+        display:none;
+    }
+
+    .left{
+        width:100%;
+        position:relative;
+    }
+
+    .left::after{
+        display:none;
+    }
+
+    .input-box input{
+        width:100%;
+    }
+}
+.back{
+            margin-top:20px;
+            margin-left:14px;
+            background-color:green;
+            padding:12px 25px;
+            border-radius:15px;
+            border:none;
+            
+        }
+        .goback{
+            
+            font-family:Lucida calligraphy;
+        }
+        .back:hover{
+            background-color:blue;
+            cursor:pointer;
+            box-shadow:121px;
+        }
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<div id="loginPage">
+
+<div class="container">
+
+<div class="left">
+
+<h1>Login</h1>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<button onclick="login()">Login</button>
+
+<div id="message"></div>
+
+<div class="register">
+Don't have an account? Please contact Mukisa Davine on 0709066913
+N.B This website shopping is only for the rich that's why it needs login
+</div>
+
+</div>
+
+<div class="right">
+<h2>Welcome@</h2>
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= WEBSITE ================= -->
+
+<div id="website">
+
+<header>
+
+<div class="hero">
+
+<h1>EXAVIER PALACE RESTAURANT</h1>
+
+<p>Luxury Meals • Fresh Drinks • Amazing Taste</p>
+
+<button onclick="alert('Welcome To Exavier Palace Restaurant')">
+Order Now
+</button>
+
+</div>
+
+</header>
+
+<section class="search-section">
+
+<input
+type="text"
+placeholder="Search food..."
+class="search-box"
+id="searchInput">
+
+<button class="search-btn" onclick="searchFood()">
+Search
+</button>
+
+</section>
+
+<h1 class="menu-title">OUR SPECIAL MENU</h1>
+
+<div class="food-container">
+
+<!-- HOTDOG -->
+
+<div class="card">
+
+<img src="https://th.bing.com/th/id/OIP.fXEb44mvuBBsFkrAXSRO6gHaHa?w=148&h=180&c=7&r=0&o=7&pid=1.7&rm=3">
+
+<div class="card-content">
+
+<h2>HOTDOG</h2>
+
+<div class="price">UGX 25,000</div>
+
+<p>Fresh grilled hotdog with vegetables and sauce.</p>
+
+<a link href = "Order form.html">
+<button class="buy-btn">Buy Now</button>
+</a>
+
+</div>
+
+</div>
+
+<!-- BURGER -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200">
+
+<div class="card-content">
+
+<h2>BURGER</h2>
+
+<div class="price">UGX 35,000</div>
+
+<p>Juicy burger with cheese and fresh meat.</p>
+
+<a href = "Order form.html">
+    <button class="buy-btn">Buy Now</button>
+    </a>
+
+</div>
+
+</div>
+
+<!-- PIZZA -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200">
+
+<div class="card-content">
+
+<h2>PIZZA</h2>
+
+<div class="price">UGX 45,000</div>
+
+<p>Cheesy pizza with fresh toppings and meat.</p>
+
+<a href ="Order form.html">
+<button class="buy-btn">Buy Now</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://th.bing.com/th/id/OIP.sY9lAQvyI9NnQ6kJ3oE45wHaGB?w=214&h=180&c=7&r=0&o=7&pid=1.7&rm=3">
+
+<div class="card-content">
+
+<h2>CHIPS & CHICKEN</h2>
+
+<div class="price">UGX 75,000</div>
+
+<p>GOOD TASTY CHIPS & CHICKEN FROM KFC.</p>
+
+<a href ="Order form.html"> 
+ <button class="buy-btn">
+Buy Now
+</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://th.bing.com/th/id/OIP.LxJVpCmsVkvHw70rpygRmgHaD4?w=312&h=180&c=7&r=0&o=7&pid=1.7&rm=3">
+
+<div class="card-content">
+
+<h2>PILLAWO</h2>
+
+<div class="price">UGX 50,000</div>
+
+<p>Delicious pilawo with tender meat and aromatic spices.</p>
+
+<a href="Order form.html">
+<button class="buy-btn">
+Buy Now
+</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://th.bing.com/th/id/OIP.t0m0_CyT3jCswHcmL-11pAHaKA?w=198&h=267&c=7&r=0&o=7&pid=1.7&rm=3">
+
+<div class="card-content">
+
+<h2>CAKES</h2>
+
+<div class="price">UGX 75,000</div>
+
+<p>Delicious cake with a variety of flavors and ingredients.</p>
+
+<a href="Order form.html">
+<button class="buy-btn">
+Buy Now
+</button>
+<a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="data:image/webp;base64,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">
+
+<div class="card-content">
+
+<h2>ROLEX</h2>
+
+<div class="price">UGX 12,000</div>
+
+<p>Delicious Ugandan rolex with eggs and chapati.</p>
+<a href="Order form.html">                                      
+    <button class="buy-btn">
+Buy Now
+</button>
+</a>
+
+</div>
+
+</div>
+</div>
+
+<h1>ABOUT US</h1>
+
+<p>
+Exavier Palace Restaurant offers luxury meals,
+fast service, delicious drinks, and modern dining
+experience with fresh food every day.
+</p>
+
+</section>
+
+<footer>
+© 2026 Exavier Palace Restaurant
+</footer>
+
+</div>
+
+<!-- ================= JAVASCRIPT ============o===== -->
+
+<script>
+
+/* LOGIN */
+
+function login(){
+
+let username =
+document.getElementById("username").value;
+
+let password =
+document.getElementById("password").value;
+
+if(username === "mukisadavine" &&
+   password === "22122012"){
+
+document.getElementById("message").innerHTML =
+"✅ Login Successful";
+
+document.getElementById("loginPage").style.display =
+"none";
+
+document.getElementById("website").style.display =
+"block";
+
+}
+
+else{
+
+document.getElementById("message").innerHTML =
+"❌ Wrong Username or Password";
+
+}
+
+}
+
+/* SEARCH */
+
+function searchFood(){
+
+let input =
+document.getElementById("searchInput")
+.value
+.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(input)){
+card.style.display = "block";
+}
+else{
+card.style.display = "none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
